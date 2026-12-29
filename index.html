@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover premium digital guides, journals and resources at ELITEVAULT STORE.">
+  <title>ELITEVAULT STORE | Premium Digital Products</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:#090909;
+      --panel:#121212;
+      --gold:#d8b56d;
+      --gold2:#f2d99b;
+      --text:#f7f4ed;
+      --muted:#aaa49a;
+      --line:rgba(216,181,109,.2);
+    }
+
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",sans-serif;
+      line-height:1.6;
+    }
+
+    a {color:inherit;text-decoration:none}
+
+    .wrap {
+      width:min(1160px,92%);
+      margin:auto;
+    }
+
+    .announcement {
+      text-align:center;
+      background:#17130b;
+      color:var(--gold2);
+      font-size:.78rem;
+      letter-spacing:.12em;
+      padding:9px 12px;
+    }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(9,9,9,.95);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      font-weight:700;
+      letter-spacing:.16em;
+      font-size:1rem;
+    }
+
+    .brand span {color:var(--gold)}
+
+    .links {
+      display:flex;
+      gap:25px;
+      color:#d0cbc2;
+      font-size:.9rem;
+    }
+
+    .links a:hover {color:var(--gold)}
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 20px;
+      border-radius:3px;
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:#17120a;
+      font-weight:700;
+      font-size:.86rem;
+      letter-spacing:.04em;
+      border:0;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .btn:hover {
+      transform:translateY(-2px);
+      filter:brightness(1.08);
+    }
+
+    .btn-outline {
+      background:transparent;
+      border:1px solid var(--gold);
+      color:var(--gold);
+    }
+
+    .hero {
+      padding:92px 0 82px;
+      background:
+        radial-gradient(ellipse at 75% 35%,rgba(171,128,54,.16),transparent 42%),
+        linear-gradient(120deg,#090909,#11100d 65%,#090909);
+      border-bottom:1px solid var(--line);
+    }
+
+    .eyebrow {
+      color:var(--gold);
+      font-size:.74rem;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      font-weight:700;
+    }
+
+    h1,h2,h3 {line-height:1.15}
+    h1,h2 {font-family:"Playfair Display",serif}
+
+    h1 {
+      font-size:clamp(2.8rem,7vw,5.8rem);
+      max-width:760px;
+      margin:18px 0;
+    }
+
+    .hero p {
+      color:var(--muted);
+      max-width:550px;
+      font-size:1.05rem;
+    }
+
+    .hero-actions {
+      display:flex;
+      gap:13px;
+      flex-wrap:wrap;
+      margin-top:30px;
+    }
+
+    .hero-note {
+      margin-top:38px;
+      color:#827d73;
+      font-size:.78rem;
+      letter-spacing:.06em;
+    }
+
+    section {padding:76px 0}
+
+    .section-head {
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    .section-head h2 {
+      font-size:clamp(2rem,4vw,3rem);
+      margin:8px 0;
+    }
+
+    .section-head p {
+      color:var(--muted);
+      max-width:420px;
+      margin:0;
+    }
+
+    .categories {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+
+    .cat {
+      padding:20px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      color:var(--gold2);
+      font-size:.88rem;
+    }
+
+    .cat small {
+      display:block;
+      color:var(--muted);
+      margin-top:5px;
+    }
+
+    .products {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .card {
+      background:var(--panel);
+      border:1px solid rgba(255,255,255,.08);
+      transition:.25s;
+      overflow:hidden;
+    }
+
+    .card:hover {
+      transform:translateY(-5px);
+      border-color:var(--line);
+    }
+
+    .cover {
+      height:210px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:24px;
+      background:radial-gradient(circle at 50% 40%,#4b391d,#17130d 58%,#0c0c0c);
+      position:relative;
+    }
+
+    .cover:after {
+      content:"";
+      position:absolute;
+      inset:12px;
+      border:1px solid rgba(216,181,109,.4);
+      pointer-events:none;
+    }
+
+    .mock {
+      position:relative;
+      z-index:1;
+      border:1px solid rgba(242,217,155,.55);
+      padding:22px 18px;
+      max-width:85%;
+      box-shadow:0 10px 35px #0008;
+    }
+
+    .mock b {
+      display:block;
+      color:var(--gold2);
+      font-family:"Playfair Display",serif;
+      font-size:1.35rem;
+      line-height:1.2;
+    }
+
+    .mock span {
+      display:block;
+      color:#d4c8ac;
+      font-size:.62rem;
+      letter-spacing:.16em;
+      margin-top:10px;
+    }
+
+    .card-body {padding:20px}
+
+    .tag {
+      color:var(--gold);
+      font-size:.68rem;
+      letter-spacing:.15em;
+      text-transform:uppercase;
+    }
+
+    .card h3 {
+      font-size:1.15rem;
+      margin:8px 0;
+    }
+
+    .card p {
+      color:var(--muted);
+      font-size:.88rem;
+      min-height:65px;
+    }
+
+    .card-foot {margin-top:18px}
+
+    .buy-link {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:12px;
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:#17120a;
+      font-weight:700;
+      font-size:.78rem;
+      transition:.2s;
+    }
+
+    .buy-link:hover {
+      filter:brightness(1.12);
+      transform:translateY(-2px);
+    }
+
+    .banner {
+      background:linear-gradient(120deg,#1b160d,#111);
+      border:1px solid var(--line);
+      padding:42px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:25px;
+    }
+
+    .banner h2 {
+      font-size:2.3rem;
+      margin:8px 0;
+    }
+
+    .banner p {
+      color:var(--muted);
+      max-width:560px;
+    }
+
+    .trust {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .trust article {
+      padding:22px;
+      border-top:1px solid var(--gold);
+    }
+
+    .trust h3 {
+      color:var(--gold2);
+      font-size:1rem;
+    }
+
+    .trust p {
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    footer {
+      border-top:1px solid var(--line);
+      padding:35px 0;
+      color:var(--muted);
+      font-size:.82rem;
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer-brand {
+      color:var(--text);
+      letter-spacing:.15em;
+      font-weight:700;
+    }
+
+    .footer-row a:hover {color:var(--gold)}
+
+    .notice {
+      font-size:.75rem;
+      color:#817b70;
+      margin-top:16px;
+    }
+
+    @media(max-width:800px) {
+      .links {display:none}
+      .categories {grid-template-columns:repeat(2,1fr)}
+      .products {grid-template-columns:repeat(2,1fr)}
+      .banner {display:block}
+      .banner .btn {margin-top:12px}
+    }
+
+    @media(max-width:560px) {
+      .hero {padding:70px 0}
+      .products {grid-template-columns:1fr}
+      .section-head {display:block}
+      .section-head p {margin-top:10px}
+      .trust {grid-template-columns:1fr}
+      .banner {padding:28px}
+      .nav {height:66px}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="announcement">
+  WELCOME TO ELITEVAULT STORE · PREMIUM DIGITAL COLLECTION
+</div>
+
+<header>
+  <div class="wrap nav">
+
+    <a class="brand" href="#home">
+      ELITE<span>VAULT</span>
+    </a>
+
+    <nav class="links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn btn-outline" href="#shop">EXPLORE STORE</a>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="wrap">
+
+    <div class="eyebrow">THE DIGITAL DESTINATION</div>
+
+    <h1>
+      Upgrade your world.<br>
+      <span style="color:var(--gold2)">One download at a time.</span>
+    </h1>
+
+    <p>
+      Discover premium digital guides, fashion resources,
+      fitness inspiration, business designs, food recipes
+      and creative collections.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#shop">SHOP THE COLLECTION</a>
+      <a class="btn btn-outline" href="#about">DISCOVER ELITEVAULT</a>
+    </div>
+
+    <div class="hero-note">
+      DIGITAL PRODUCTS · GLOBAL AUDIENCE · SIMPLE CHECKOUT
+    </div>
+
+  </div>
+</section>
+
+
+<section id="categories">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">BROWSE BY INTEREST</div>
+        <h2>Explore the vault</h2>
+      </div>
+
+      <p>
+        Find practical digital resources for the goals
+        and interests that matter to you.
+      </p>
+    </div>
+
+    <div class="categories">
+
+      <a class="cat" href="#shop">
+        Style & Lifestyle
+        <small>Fashion and everyday confidence</small>
+      </a>
+
+      <a class="cat" href="#shop">
+        Wellness & Fitness
+        <small>Healthy-habit inspiration</small>
+      </a>
+
+      <a class="cat" href="#shop">
+        Food & Home
+        <small>Recipes and useful ideas</small>
+      </a>
+
+      <a class="cat" href="#shop">
+        Business & Creativity
+        <small>Designs and creative resources</small>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="shop" style="background:#0d0d0d">
+
+<div class="wrap">
+
+  <div class="section-head">
+
+    <div>
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>Featured digital products</h2>
+    </div>
+
+    <p>
+      Explore our collection of digital products
+      created to inspire, educate and help you grow.
+    </p>
+
+  </div>
+
+
+  <div class="products">
+
+
+    <!-- PRODUCT 1 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>THE MEN'S<br>STYLE GUIDE</b>
+          <span>STYLE · GROOMING · WARDROBE</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">STYLE & LIFESTYLE</div>
+
+        <h3>The Ultimate Men's Style Guide</h3>
+
+        <p>
+          Discover practical style tips, wardrobe essentials,
+          outfit ideas and personal style inspiration.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/m78jh3960a"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 2 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>THE MEN'S<br>FITNESS GUIDE</b>
+          <span>FITNESS · WELLNESS · ROUTINES</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">FITNESS & WELLNESS</div>
+
+        <h3>The Ultimate Men's Fitness Guide</h3>
+
+        <p>
+          Explore fitness knowledge, healthy routines,
+          exercise inspiration and practical wellness ideas.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/8221nw1221"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 3 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>TEEN MONEY<br>MASTERY</b>
+          <span>MONEY · SKILLS · FINANCIAL GROWTH</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">MONEY & PERSONAL GROWTH</div>
+
+        <h3>Teen Money Mastery Guide</h3>
+
+        <p>
+          Learn money-management basics, useful skills
+          and practical financial knowledge.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/4f79i6uk69"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 4 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>100 BEAUTIFUL<br>BUSINESS FLYERS</b>
+          <span>BUSINESS · DESIGN · CREATIVITY</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">BUSINESS & DESIGN</div>
+
+        <h3>100 Beautiful Business Flyers</h3>
+
+        <p>
+          Explore a collection of beautiful flyer designs
+          for business promotions and creative inspiration.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/0858568286"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 5 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>THE NIGERIAN<br>FOOD RECIPE</b>
+          <span>FOOD · RECIPES · NIGERIAN CUISINE</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">FOOD & HOME</div>
+
+        <h3>The Nigerian Food Recipe</h3>
+
+        <p>
+          Discover Nigerian food recipes and explore
+          delicious ideas inspired by local cuisine.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/98939rc223"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 6 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>WORKING WOMEN<br>FASHION KIT</b>
+          <span>FASHION · STYLE · OUTFIT IDEAS</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">WOMEN'S FASHION</div>
+
+        <h3>Stylish Working Women Fashion Kit</h3>
+
+        <p>
+          Explore stylish fashion inspiration and outfit
+          ideas for professional and everyday occasions.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/9e73vns661"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PRODUCT 7 -->
+
+    <article class="card">
+
+      <div class="cover">
+        <div class="mock">
+          <b>100 FUNNY<br>WHATSAPP STICKERS</b>
+          <span>FUN · HUMOUR · ENTERTAINMENT</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+
+        <div class="tag">FUN & ENTERTAINMENT</div>
+
+        <h3>100 Funny WhatsApp Stickers</h3>
+
+        <p>
+          Add more fun to your chats with a collection
+          of funny WhatsApp stickers.
+        </p>
+
+        <div class="card-foot">
+          <a class="buy-link"
+             href="https://selar.com/66121d4r18"
+             target="_blank"
+             rel="noopener noreferrer">
+             BUY NOW ON SELAR →
+          </a>
+        </div>
+
+      </div>
+    </article>
+
+
+  </div>
+
+</div>
+</section>
+
+
+<section id="about">
+
+  <div class="wrap">
+
+    <div class="banner">
+
+      <div>
+        <div class="eyebrow">WHY ELITEVAULT</div>
+
+        <h2>
+          Useful ideas.<br>
+          Beautifully presented.
+        </h2>
+
+        <p>
+          ELITEVAULT STORE brings digital resources
+          together in one easy-to-browse destination.
+          Discover your next useful guide, explore
+          new ideas and unlock new possibilities.
+        </p>
+
+      </div>
+
+      <a class="btn" href="#shop">BROWSE PRODUCTS</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section>
+
+  <div class="wrap trust">
+
+    <article>
+      <div class="eyebrow">01 / DISCOVER</div>
+      <h3>Premium Collection</h3>
+      <p>
+        Explore digital guides and resources
+        in one convenient destination.
+      </p>
+    </article>
+
+    <article>
+      <div class="eyebrow">02 / CHECKOUT</div>
+      <h3>Selar Checkout</h3>
+      <p>
+        Purchase through our official Selar
+        checkout pages.
+      </p>
+    </article>
+
+    <article>
+      <div class="eyebrow">03 / ACCESS</div>
+      <h3>Digital Convenience</h3>
+      <p>
+        Access eligible digital purchases
+        through Selar after payment.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer id="contact">
+
+  <div class="wrap">
+
+    <div class="footer-row">
+
+      <div>
+        <div class="footer-brand">ELITEVAULT STORE</div>
+        <div>Unlock a world of premium digital products.</div>
+      </div>
+
+      <div>
+        <strong>CONTACT US</strong>
+        <br>
+        <a href="https://wa.me/2349071858268?text=Hello%20ELITEVAULT%20STORE%2C%20I%20need%20assistance."
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp: 09071858268
+        </a>
+      </div>
+
+      <div>
+        © <span id="year"></span> ELITEVAULT.
+        <br>
+        All rights reserved.
+      </div>
+
+    </div>
+
+    <p class="notice">
+      Payments are processed through Selar.
+      ELITEVAULT STORE does not collect card details.
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+document.getElementById('year').textContent =
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+     
